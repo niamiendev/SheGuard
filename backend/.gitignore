@@ -19,3 +19,10 @@ venv/
 
 # OS
 .DS_Store
+
+echo "__pycache__/
+*.py[cod]
+venv/
+.venv/
+.env
+.DS_Store" >> .gitignore
