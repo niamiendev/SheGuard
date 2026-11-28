@@ -1,2 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtual Environment
 venv/
-db.sqlite3
+.venv/
+
+# Django
+*.log
+
+# Environment variables
+.env
+.env.*
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+
+echo "__pycache__/
+*.py[cod]
+venv/
+.venv/
+.env
+.DS_Store" >> .gitignore
