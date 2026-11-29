@@ -18,6 +18,10 @@ export default function RegisterScreen() {
   const googleHandleClick = () => {
 
   }
+  const registerHandleClick = () => {
+
+  }
+
   const loginHandleClick = () => {
     if(router.canGoBack()) router.back()
   }
@@ -60,7 +64,7 @@ export default function RegisterScreen() {
         backgroundColor={COLORS.primary}
         title="S'inscrire" 
         textColor={COLORS.white}
-        onPress={googleHandleClick} 
+        onPress={registerHandleClick} 
         radius={24}
       />
       <View style = {{ flex : 1 }} />

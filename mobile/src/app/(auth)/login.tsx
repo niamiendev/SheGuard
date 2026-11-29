@@ -17,11 +17,17 @@ export default function LoginScreen() {
 
   const googleHandleClick = () => {
   }
+
   const registerHandleClick = () => {
     router.navigate("/(auth)/register")
   }
+
   const forgotHandleClick = () => {
     router.navigate("/(auth)/forgot")
+  }
+  
+  const connexionHandleClick = () =>{
+
   }
 
   return (
@@ -82,7 +88,7 @@ export default function LoginScreen() {
           backgroundColor={COLORS.primary}
           title="Se connecter" 
           textColor={COLORS.white}
-          onPress={googleHandleClick} 
+          onPress={connexionHandleClick} 
           radius={24}
         />
         <View style = {{ flex : 1 }} />
@@ -108,7 +114,7 @@ const styles = StyleSheet.create({
     flexGrow: 1,
     justifyContent: "center",
     gap: 12,
-    paddingVertical: 20,
+    paddingVertical: 20,  
   },
 
   google: {

@@ -12,15 +12,13 @@ import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Touch
 import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function ForgotScreen() {
-    const router = useRouter()
+
+  const router = useRouter()
   
-
-  const googleHandleClick = () => {
-
-  }
-  const registerHandleClick = () => {
+  const forgotHandleClick = () => {
 
   }
+
   const loginHandleClick = () => {
     if(router.canGoBack()) router.back()
   }
@@ -61,7 +59,7 @@ export default function ForgotScreen() {
         backgroundColor={COLORS.primary}
         title="Rénitialisation" 
         textColor={COLORS.white}
-        onPress={googleHandleClick} 
+        onPress={forgotHandleClick} 
         radius={24}
       />
       <View style = {{ flex : 1 }} />
