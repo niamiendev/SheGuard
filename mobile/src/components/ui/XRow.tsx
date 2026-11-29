@@ -24,7 +24,7 @@ export function XRow({
           flexDirection: "row",
           alignItems: align,
           justifyContent: justify,
-          gap,
+          gap
         },
         style,
       ]}

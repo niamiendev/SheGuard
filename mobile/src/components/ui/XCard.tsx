@@ -1,9 +1,9 @@
 import React from "react";
 import {
-    StyleSheet,
-    View,
-    ViewProps,
-    ViewStyle,
+  StyleSheet,
+  View,
+  ViewProps,
+  ViewStyle,
 } from "react-native";
 
 type XCardProps = ViewProps & {
@@ -14,6 +14,7 @@ type XCardProps = ViewProps & {
   shadow?: boolean;
   borderColor?: string;
   borderWidth?: number;
+  //width?: number | string;
   style?: ViewStyle;
 };
 
@@ -25,6 +26,7 @@ export function XCard({
   shadow = true,
   borderColor = "transparent",
   borderWidth = 0,
+  //width = "30%",
   style,
   ...props
 }: XCardProps) {
@@ -39,6 +41,7 @@ export function XCard({
           backgroundColor,
           borderColor,
           borderWidth,
+          //width,
           ...(shadow ? styles.shadow : {}),
         },
         style,
@@ -51,7 +54,7 @@ export function XCard({
 
 const styles = StyleSheet.create({
   card: {
-    width: "100%",
+    //width: "100%",
     overflow: "hidden",
   },
 

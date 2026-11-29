@@ -1,9 +1,41 @@
-import { Text, View, StyleSheet } from "react-native";
+import { XCard } from "@/components/ui/XCard";
+import { XCol } from "@/components/ui/XCol";
+import { XRow } from "@/components/ui/XRow";
+import { XText } from "@/components/ui/XText";
+import { COLORS } from "@/theme/colors";
+import { Ionicons } from "@expo/vector-icons";
+import { useRouter } from "expo-router";
+import { useEffect } from "react";
+import { ActivityIndicator, StyleSheet, View } from "react-native";
+
 
 export default function Index() {
+const router = useRouter()
+
+useEffect(() => {
+  const timer = setTimeout(() => {
+    router.navigate("/(auth)/login")
+  }, 1000);
+
+  return () => clearTimeout(timer);
+}, []);
+
   return (
     <View style={styles.container}>
-      <Text>Edit src/app/index.tsx to edit this screen.</Text>
+      <View style = {{flex: 1}} /> 
+
+      <XCol  align="center" gap={16}>
+        <Ionicons name="shield-outline" size={90} color={COLORS.white} />
+        <XRow gap={0} justify="center">
+          <XText weight={"900"} size={30} color={COLORS.white}>SHE</XText>
+          <XCard padding={4} radius={24}>
+            <XText align="center"  weight={"900"} size={30} color={COLORS.primary}>GUARD</XText>
+          </XCard>
+        </XRow>
+      </XCol>
+
+      <View style = {{flex: 1}} /> 
+      <ActivityIndicator size={"large"} color={COLORS.white} />
     </View>
   );
 }
@@ -13,5 +45,7 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: "center",
     justifyContent: "center",
+    paddingVertical:24,
+    backgroundColor: COLORS.primary
   },
 });
