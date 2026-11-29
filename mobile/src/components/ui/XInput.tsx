@@ -1,9 +1,9 @@
 
 import {
-    Text,
-    TextInput,
-    TextInputProps,
-    View,
+  Text,
+  TextInput,
+  TextInputProps,
+  View,
 } from "react-native";
 
 type XInputProps = TextInputProps & {

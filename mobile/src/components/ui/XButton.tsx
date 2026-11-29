@@ -1,10 +1,10 @@
 
 import {
-    ActivityIndicator,
-    Pressable,
-    PressableProps,
-    Text,
-    ViewStyle
+  ActivityIndicator,
+  Pressable,
+  PressableProps,
+  Text,
+  ViewStyle
 } from "react-native";
 
 type XButtonProps = Omit<PressableProps, "children" | "style"> & {
@@ -16,12 +16,14 @@ type XButtonProps = Omit<PressableProps, "children" | "style"> & {
   height?: number;
   loading?: boolean;
   disabled?: boolean;
+  width?: number | string;
   style?: ViewStyle;
 };
 
 export function XButton({
   title,
   onPress,
+  width = "100%",
   backgroundColor = "#24152F",
   textColor = "#FFFFFF",
   radius = 12,
@@ -41,6 +43,7 @@ export function XButton({
       style={({ pressed }) => [
         {
           height,
+          width,
           backgroundColor,
           borderRadius: radius,
           alignItems: "center",
@@ -57,7 +60,7 @@ export function XButton({
           style={{
             color: textColor,
             fontSize: 16,
-            fontWeight: "600",
+            fontWeight: "500",
           }}
         >
           {title}
