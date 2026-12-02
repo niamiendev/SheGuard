@@ -5,24 +5,51 @@ import { XInput } from "@/components/ui/XInput";
 import { XRow } from "@/components/ui/XRow";
 import { XSpace } from "@/components/ui/XSpace";
 import { XText } from "@/components/ui/XText";
+import useAuth from "@/hooks/useAuth";
 import { COLORS } from "@/theme/colors";
 import { Ionicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
-import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, TouchableWithoutFeedback, View } from "react-native";
+import { useState } from "react";
+import { Alert, Keyboard, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, TouchableWithoutFeedback, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function RegisterScreen() {
 
   const router = useRouter()
+  const { register } = useAuth()
+  const [email, setEmail] = useState("")
+  const [password, setPassword] = useState("")
+  const [username, setUsername] = useState("")
+  const [loading, setLoading] = useState(false)
 
-  const googleHandleClick = () => {
+  const checkUsernameEmailAndPassword = () => {
+    if(username.trim() === "" || email.trim() === "" || password.trim() === ""){
+      Alert.alert("Erreur de connexion", "Veuillez remplir tous les champs.");
+      return false;
+    }
+    return true;
+  }
+
+  const handleRegisterClick = () => {
+    setLoading(true);
+    try {
+      if(!checkUsernameEmailAndPassword()){
+        return;
+      }
+      register(username, email, password)
+      
+      router.back();
+   
+    } catch (error) {
+      console.log(error)
+      Alert.alert("Erreur de connexion", "Veuillez vérifier vos identifiants et réessayer.");
+    }finally{
+      setLoading(false);
+    }
 
   }
-  const registerHandleClick = () => {
 
-  }
-
-  const loginHandleClick = () => {
+  const handleBackClick = () => {
     if(router.canGoBack()) router.back()
   }
 
@@ -53,24 +80,25 @@ export default function RegisterScreen() {
       </XCol>
 
       <XCol width={"100%"}>
-        <XInput label="Nom d'utilisateur" placeholder="Gabin123"/>
-        <XInput label="Email" placeholder="ton@example.com"/>
-        <XInput label="Mot de passe" placeholder="mot de passe" />
+        <XInput value={username} onChangeText={setUsername} label="Nom d'utilisateur" placeholder="Gabin123"/>
+        <XInput value={email} onChangeText={setEmail} label="Email" placeholder="ton@example.com"/>
+        <XInput value={password} onChangeText={setPassword} label="Mot de passe" placeholder="mot de passe" />
       </XCol>
 
         <XSpace size={12} />
 
       <XButton
+        loading={loading}
         backgroundColor={COLORS.primary}
         title="S'inscrire" 
         textColor={COLORS.white}
-        onPress={registerHandleClick} 
+        onPress={handleRegisterClick} 
         radius={24}
       />
       <View style = {{ flex : 1 }} />
       <XRow justify="center">
         <XText weight={"400"} size={12} color={COLORS.text}>Déjà un compte sur SheGuard?</XText>
-        <XText onPress={loginHandleClick} weight={"800"} size={12} color={COLORS.primary}>Connectez-vous</XText>
+        <XText onPress={handleBackClick} weight={"800"} size={12} color={COLORS.primary}>Connectez-vous</XText>
       </XRow>
 
     </ScrollView>

@@ -1,16 +1,23 @@
+import AuthProvider from "@/providers/auth-provider";
 import { Stack } from "expo-router";
-import { StatusBar } from "react-native";
 
-export default function RootLayout() {
-
+function RootNavigator() {
+ 
   return (
     <>
-      <StatusBar barStyle="dark-content" />
-      <Stack>
-        <Stack.Screen name="index" options={{ headerShown: false }} />
-        <Stack.Screen name="(auth)" options={{ headerShown: false }} />
+      <Stack screenOptions={{ headerShown: false }}>
+        <Stack.Screen name="index" />
+        <Stack.Screen name="(auth)" />
+        <Stack.Screen name="(protected)" />
       </Stack>
     </>
-  )
-  
+  );
+}
+
+export default function RootLayout() {
+  return (
+    <AuthProvider>
+      <RootNavigator />
+    </AuthProvider>
+  );
 }

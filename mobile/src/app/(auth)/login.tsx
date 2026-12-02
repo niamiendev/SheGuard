@@ -5,15 +5,48 @@ import { XInput } from "@/components/ui/XInput";
 import { XRow } from "@/components/ui/XRow";
 import { XSpace } from "@/components/ui/XSpace";
 import { XText } from "@/components/ui/XText";
+import useAuth from "@/hooks/useAuth";
 import { COLORS } from "@/theme/colors";
 import { Ionicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
-import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, TouchableWithoutFeedback, View } from "react-native";
+import { useState } from "react";
+import { Alert, Keyboard, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, TouchableWithoutFeedback, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function LoginScreen() {
 
   const router = useRouter()
+  const { login } = useAuth()
+  const [email, setEmail] = useState("")
+  const [password, setPassword] = useState("")
+  const [loading, setLoading] = useState(false)
+
+  const checkEmailAndPassword = () => {
+    if(email.trim() === "" || password.trim() === ""){
+      Alert.alert("Erreur de connexion", "Veuillez remplir tous les champs.");
+      return false;
+    }
+    return true;
+  }
+
+  const connexionHandleClick = async () =>{
+    setLoading(true);
+    try {
+      if(!checkEmailAndPassword()){
+        return;
+      }
+
+      await login(email, password)
+      router.replace("/(protected)/home");
+   
+    } catch (error) {
+      console.log(error)
+      Alert.alert("Erreur de connexion", "Veuillez vérifier vos identifiants et réessayer.");
+    }finally{
+      setLoading(false);
+    }
+      
+  }
 
   const googleHandleClick = () => {
   }
@@ -26,9 +59,7 @@ export default function LoginScreen() {
     router.navigate("/(auth)/forgot")
   }
   
-  const connexionHandleClick = () =>{
-
-  }
+  
 
   return (
     <SafeAreaView style = {styles.container}>
@@ -72,8 +103,19 @@ export default function LoginScreen() {
         </XRow>
 
         <XCol width={"100%"}>
-          <XInput label="Email" placeholder="ton@example.com"/>
-          <XInput label="Mot de passe" placeholder="ton mot de passe" />
+          <XInput 
+            label="Email" 
+            placeholder="ton@example.com"
+            value={email}
+            onChangeText={setEmail}
+          />
+          <XInput 
+            label="Mot de passe" 
+            placeholder="ton mot de passe" 
+            value={password}
+            onChangeText={setPassword}
+            secureTextEntry
+          />
         </XCol>
         
         <XSpace size={4} />
@@ -85,6 +127,7 @@ export default function LoginScreen() {
         <XSpace size={12} />
         
         <XButton
+          loading={loading}
           backgroundColor={COLORS.primary}
           title="Se connecter" 
           textColor={COLORS.white}

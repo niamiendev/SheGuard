@@ -2,6 +2,7 @@ import { XCard } from "@/components/ui/XCard";
 import { XCol } from "@/components/ui/XCol";
 import { XRow } from "@/components/ui/XRow";
 import { XText } from "@/components/ui/XText";
+import useAuth from "@/hooks/useAuth";
 import { COLORS } from "@/theme/colors";
 import { Ionicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
@@ -11,14 +12,18 @@ import { ActivityIndicator, StyleSheet, View } from "react-native";
 
 export default function Index() {
 const router = useRouter()
+const { isAuthenticated, loading } = useAuth();
 
 useEffect(() => {
+  if(loading) return;
   const timer = setTimeout(() => {
-    router.navigate("/(auth)/login")
+    const path = isAuthenticated ? "/(protected)/home" : "/(auth)/login"
+    router.navigate(path)
+
   }, 1000);
 
   return () => clearTimeout(timer);
-}, []);
+}, [loading, isAuthenticated, router]);
 
   return (
     <View style={styles.container}>
