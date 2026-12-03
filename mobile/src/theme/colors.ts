@@ -5,5 +5,5 @@ export const COLORS = {
   primary: "#ae0832",
   black: "#1a1a1a",
   grey_light: "#eff1f5",
-  grey_dark: "#d9dbe3",
+  grey_dark: "#616163",
 };

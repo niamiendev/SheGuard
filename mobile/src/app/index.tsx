@@ -17,7 +17,7 @@ const { isAuthenticated, loading } = useAuth();
 useEffect(() => {
   if(loading) return;
   const timer = setTimeout(() => {
-    const path = isAuthenticated ? "/(protected)/home" : "/(auth)/login"
+    const path = isAuthenticated ? "/(protected)/(tabs)/home" : "/(auth)/login"
     router.navigate(path)
 
   }, 1000);
