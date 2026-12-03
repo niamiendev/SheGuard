@@ -37,7 +37,7 @@ export default function LoginScreen() {
       }
 
       await login(email, password)
-      router.replace("/(protected)/home");
+      router.replace("/(protected)/(tabs)/home");
    
     } catch (error) {
       console.log(error)
@@ -162,7 +162,7 @@ const styles = StyleSheet.create({
 
   google: {
     borderWidth: 1,
-    borderColor: COLORS.grey_dark,
+    borderColor: COLORS.grey_light,
   },
 
   horizontal: {

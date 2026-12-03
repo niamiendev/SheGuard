@@ -33,7 +33,7 @@ useEffect(() => {
         <Ionicons name="shield-outline" size={90} color={COLORS.white} />
         <XRow gap={0} justify="center">
           <XText weight={"900"} size={30} color={COLORS.white}>SHE</XText>
-          <XCard padding={4} radius={24}>
+          <XCard paddingHorizontal={4} paddingVertical ={2} radius={24}>
             <XText align="center"  weight={"900"} size={30} color={COLORS.primary}>GUARD</XText>
           </XCard>
         </XRow>
@@ -50,7 +50,7 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: "center",
     justifyContent: "center",
-    paddingVertical:24,
+    paddingVertical:48,
     backgroundColor: COLORS.primary
   },
 });

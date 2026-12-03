@@ -8,7 +8,8 @@ import {
 
 type XCardProps = ViewProps & {
   children: React.ReactNode;
-  padding?: number;
+  paddingHorizontal?: number;
+  paddingVertical?: number;
   radius?: number;
   backgroundColor?: string;
   shadow?: boolean;
@@ -20,13 +21,14 @@ type XCardProps = ViewProps & {
 
 export function XCard({
   children,
-  padding = 16,
+  paddingHorizontal = 16,
+  paddingVertical = 16,
   radius = 16,
   backgroundColor = "#FFFFFF",
   shadow = true,
   borderColor = "transparent",
   borderWidth = 0,
-  size = 42,
+  size,
   style,
   ...props
 }: XCardProps) {
@@ -36,7 +38,8 @@ export function XCard({
       style={[
         styles.card,
         {
-          padding,
+          paddingHorizontal,
+          paddingVertical,
           borderRadius: radius,
           backgroundColor,
           borderColor,
