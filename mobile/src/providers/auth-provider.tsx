@@ -1,6 +1,7 @@
 import { AuthContext } from "@/context/auth-context";
 import { api } from "@/libs/api/axios";
 import { User } from "@/models/user";
+import axios from "axios";
 import * as SecureStore from "expo-secure-store";
 import { ReactNode, useEffect, useState } from "react";
 
@@ -72,7 +73,15 @@ export default function AuthProvider({ children }: Props) {
       const data = { username, email, password };
       await api.post('/account/register/', data);
     } catch (error) {
-      throw new Error("Erreur lors de l'inscription : " + error);
+      if (axios.isAxiosError(error)) {
+        console.log("STATUT :", error.response?.status);
+        console.log("ERREUR DJANGO :", error.response?.data);
+        
+
+        throw new Error(
+          JSON.stringify(error.response?.data ?? error.message)
+        );
+      }
     }
   };
 
@@ -83,7 +92,7 @@ export default function AuthProvider({ children }: Props) {
       if (!refreshToken) {
         throw new Error("Aucun token de rafraîchissement trouvé.");
       }
-      await api.post('/account/logout/', { refresh: refreshToken });
+      //await api.post('/account/logout/', { refresh: refreshToken });
 
       // Supprimer les tokens et l'utilisateur de SecureStore
       await SecureStore.deleteItemAsync("access_token");
