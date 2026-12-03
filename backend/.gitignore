@@ -21,4 +21,10 @@ media/
 .idea/
 
 # OS
+# macOS
 .DS_Store
+**/.DS_Store
+
+*.pyc
+media/
+staticfiles/
