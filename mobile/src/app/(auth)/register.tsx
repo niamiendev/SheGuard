@@ -46,7 +46,7 @@ export default function RegisterScreen() {
     }finally{
       setLoading(false);
     }
-
+    
   }
 
   const handleBackClick = () => {

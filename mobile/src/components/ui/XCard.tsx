@@ -16,6 +16,7 @@ type XCardProps = ViewProps & {
   borderColor?: string;
   borderWidth?: number;
   size?: number | string;
+  width?: number | string;
   style?: ViewStyle;
 };
 
@@ -29,6 +30,7 @@ export function XCard({
   borderColor = "transparent",
   borderWidth = 0,
   size,
+  width,
   style,
   ...props
 }: XCardProps) {
@@ -44,7 +46,7 @@ export function XCard({
           backgroundColor,
           borderColor,
           borderWidth,
-          width: size,
+          width: width || size,
           height: size,
           ...(shadow ? styles.shadow : {}),
         },
@@ -63,13 +65,13 @@ const styles = StyleSheet.create({
   },
 
   shadow: {
-    elevation: 4,
-    shadowColor: "#000000",
+    elevation: 2,
+    shadowColor: "#1b1b1b",
     shadowOffset: {
       width: 0,
-      height: 2,
+      height: 1,
     },
-    shadowOpacity: 0.08,
+    shadowOpacity: 0.05,
     shadowRadius: 8,
   },
 });

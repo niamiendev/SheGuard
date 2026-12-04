@@ -21,7 +21,7 @@ export default function HomeScreen() {
         <XText weight="900" size={18} >
           Accueil
         </XText>
-        <XCard radius={30}>
+        <XCard size={42} radius={30}>
           <XText> </XText>
         </XCard>
       </XRow>
@@ -60,7 +60,6 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     alignItems: "center",
-    //justifyContent: "center",
     paddingHorizontal: 16,
     paddingTop: Platform.OS === "ios" ? 8 : 16,
     backgroundColor: COLORS.background,
